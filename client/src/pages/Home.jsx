@@ -69,20 +69,22 @@ const Home = () => {
 
                     <div className="grid md:grid-cols-3 gap-8">
                         {[
-                            { title: 'Track Activities', desc: 'Log your eco-friendly actions like tree planting, recycling, or using public transport.', icon: TreeDeciduous },
-                            { title: 'Carbon Footprint', desc: 'Calculate your monthly carbon output and get tips on how to reduce it effectively.', icon: Zap },
-                            { title: 'Join Events', desc: 'Find local environmental events and connect with others in the sustainability community.', icon: Globe },
+                            { title: 'Track Activities', desc: 'Log your eco-friendly actions like tree planting, recycling, or using public transport.', icon: TreeDeciduous, path: '/activities' },
+                            { title: 'Carbon Footprint', desc: 'Calculate your monthly carbon output and get tips on how to reduce it effectively.', icon: Zap, path: '/calculator' },
+                            { title: 'Join Events', desc: 'Find local environmental events and connect with others in the sustainability community.', icon: Globe, path: '/events' },
                         ].map((feature, i) => (
                             <motion.div
                                 key={i}
                                 whileHover={{ y: -10 }}
-                                className="card text-center flex flex-col items-center"
+                                className="card flex flex-col items-center cursor-pointer group"
                             >
-                                <div className="bg-primary-50 p-4 rounded-2xl mb-6">
-                                    <feature.icon className="text-primary-600 w-10 h-10" />
-                                </div>
-                                <h3 className="text-xl font-bold text-slate-800 mb-3">{feature.title}</h3>
-                                <p className="text-slate-600">{feature.desc}</p>
+                                <Link to={feature.path} className="flex flex-col items-center text-center">
+                                    <div className="bg-primary-50 p-4 rounded-2xl mb-6 group-hover:bg-primary-100 transition-colors">
+                                        <feature.icon className="text-primary-600 w-10 h-10" />
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-600 transition-colors">{feature.title}</h3>
+                                    <p className="text-slate-600">{feature.desc}</p>
+                                </Link>
                             </motion.div>
                         ))}
                     </div>

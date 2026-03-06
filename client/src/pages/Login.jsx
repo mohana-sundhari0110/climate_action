@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Mail, Lock, Loader2 } from 'lucide-react';
@@ -9,8 +9,15 @@ const Login = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const { login } = useAuth();
+    const { login, user } = useAuth();
     const navigate = useNavigate();
+
+    // Redirect away if already logged in (prevents reload loops)
+    useEffect(() => {
+        if (user && localStorage.getItem('token')) {
+            navigate('/dashboard');
+        }
+    }, [user, navigate]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -18,6 +25,7 @@ const Login = () => {
         setError('');
         try {
             await login(email, password);
+            // Navigation is handled by the useEffect above or could be here
             navigate('/dashboard');
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to login');
@@ -44,6 +52,7 @@ const Login = () => {
                             <input
                                 type="email"
                                 required
+                                autoComplete="email"
                                 className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -57,6 +66,7 @@ const Login = () => {
                             <input
                                 type="password"
                                 required
+                                autoComplete="current-password"
                                 className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}

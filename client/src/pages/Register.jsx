@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Mail, Lock, User, Loader2 } from 'lucide-react';
@@ -10,8 +10,15 @@ const Register = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const { register } = useAuth();
+    const { register, user } = useAuth();
     const navigate = useNavigate();
+
+    // Redirect away if already logged in
+    useEffect(() => {
+        if (user && localStorage.getItem('token')) {
+            navigate('/dashboard');
+        }
+    }, [user, navigate]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -58,6 +65,7 @@ const Register = () => {
                             <input
                                 type="email"
                                 required
+                                autoComplete="email"
                                 className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -71,6 +79,7 @@ const Register = () => {
                             <input
                                 type="password"
                                 required
+                                autoComplete="new-password"
                                 className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -86,7 +95,7 @@ const Register = () => {
                     </button>
                 </form>
 
-                <p className="text-center text-slate-600 mt-6 mt-6">
+                <p className="text-center text-slate-600 mt-6">
                     Already have an account? <Link to="/login" className="text-primary-600 font-bold hover:underline">Log in</Link>
                 </p>
             </div>
